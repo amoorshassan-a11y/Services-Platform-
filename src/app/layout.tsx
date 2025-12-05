@@ -35,7 +35,12 @@ export default function RootLayout({
       </head>
       <body className={`${inter.variable} ${cairo.variable} font-sans antialiased bg-gray-50`}>
         <LanguageProvider>
-          <div className="flex flex-col md:flex-row min-h-screen">
+          <div className="flex flex-col md:flex-row min-h-screen pb-8">
+            {/* Demo Banner */}
+            <div className="fixed top-0 left-1/2 transform -translate-x-1/2 bg-red-600 text-white px-6 py-1 rounded-b-lg font-bold z-[100] shadow-lg text-sm tracking-wider">
+              DEMO VERSION
+            </div>
+
             {/* Sidebar - Top on mobile, Right on desktop (RTL) */}
             <Sidebar />
 
@@ -48,6 +53,14 @@ export default function RootLayout({
                   {children}
                 </div>
               </main>
+            </div>
+
+            {/* Copyright Footer */}
+            <div className="fixed bottom-0 left-0 w-full bg-slate-900/95 backdrop-blur text-white py-2 z-[100] border-t border-slate-700">
+              <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-xs opacity-80">
+                <p>© 2025 STS Co. Ltd. All Rights Reserved.</p>
+                <p className="font-semibold">CONFIDENTIAL & PROPRIETARY - DO NOT DISTRIBUTE</p>
+              </div>
             </div>
           </div>
         </LanguageProvider>
